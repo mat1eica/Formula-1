@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F1 HUB — Formula 1 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #181818;
+    --surface3: #222222;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #f0f0f0;
+    --muted: #888;
+    --accent: #e8e8e8;
+    --red: #e10600;
+    --gold: #c9a227;
+    --silver: #9e9e9e;
+    --bronze: #cd7f32;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,10,0.97);
+    border-bottom: 1px solid var(--border2);
+    backdrop-filter: blur(10px);
+    padding: 0 2rem;
+    display: flex; align-items: center; gap: 0; height: 60px;
+  }
+  .nav-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 800;
+    letter-spacing: 2px; color: #fff;
+    margin-right: 3rem; white-space: nowrap;
+  }
+  .nav-logo span { color: var(--red); }
+  .nav-links { display: flex; gap: 0; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0 18px; height: 60px;
+    display: flex; align-items: center;
+    transition: color 0.2s, background 0.2s;
+    border-bottom: 2px solid transparent;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: #fff; border-bottom-color: var(--red);
+    background: rgba(255,255,255,0.03);
+  }
+  .season-badge {
+    margin-left: auto;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700; letter-spacing: 2px;
+    color: var(--red); border: 1px solid var(--red);
+    padding: 4px 12px; border-radius: 2px;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2.5rem;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 40px,
+      rgba(255,255,255,0.015) 40px,
+      rgba(255,255,255,0.015) 41px
+    );
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: 3px;
+    color: var(--red); text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800; letter-spacing: -1px;
+    line-height: 1.05; color: #fff; margin-bottom: 0.5rem;
+  }
+  .hero h1 em { color: var(--red); font-style: normal; }
+  .hero-sub {
+    color: var(--muted); font-size: 14px; letter-spacing: 1px;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 400;
+  }
+
+  /* CHAMPION BANNER */
+  .champion-bar {
+    background: linear-gradient(90deg, #1a0000 0%, #0f0f0f 50%, #001a08 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+    display: flex; align-items: center; gap: 2rem; flex-wrap: wrap;
+  }
+  .champ-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .champ-item {
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .champ-flag { font-size: 20px; }
+  .champ-info {}
+  .champ-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px; font-weight: 700; color: #fff;
+    letter-spacing: 0.5px;
+  }
+  .champ-team { font-size: 12px; color: var(--muted); }
+  .champ-pts {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px; font-weight: 800; color: var(--gold);
+    margin-left: auto;
+  }
+  .champ-divider {
+    width: 1px; height: 40px; background: var(--border2);
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 1300px; margin: 0 auto;
+    padding: 2rem;
+  }
+
+  /* SECTIONS */
+  section { margin-bottom: 3.5rem; }
+  .section-header {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 1.5rem; padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 6px; height: 28px; background: var(--red); border-radius: 1px;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700; letter-spacing: 1px;
+    text-transform: uppercase; color: #fff;
+  }
+  .section-sub {
+    font-size: 12px; color: var(--muted); letter-spacing: 0.5px;
+    margin-left: auto;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 400;
+  }
+
+  /* TABS */
+  .tabs { display: flex; gap: 0; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+  .tab-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted); background: none; border: none;
+    padding: 10px 20px; cursor: pointer;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color 0.2s;
+  }
+  .tab-btn:hover { color: #fff; }
+  .tab-btn.active { color: #fff; border-bottom-color: var(--red); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* CALENDAR GRID */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .race-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .race-card:hover {
+    border-color: var(--border2);
+    transform: translateY(-1px);
+  }
+  .race-card.upcoming {
+    border-color: rgba(232,6,0,0.25);
+  }
+  .race-card.next-race {
+    border: 1px solid var(--red);
+    position: relative;
+  }
+  .next-badge {
+    position: absolute; top: 0; right: 0;
+    background: var(--red);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 2px;
+    color: #fff; padding: 3px 10px; border-radius: 0 6px 0 4px;
+  }
+  .race-card-header {
+    padding: 0.85rem 1rem 0.7rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .round-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--muted); text-transform: uppercase;
+    min-width: 32px;
+  }
+  .race-flag { font-size: 22px; margin-right: 4px; }
+  .race-name-block { flex: 1; }
+  .race-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 700; color: #fff;
+    letter-spacing: 0.3px; line-height: 1.2;
+  }
+  .race-circuit { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .race-card-body { padding: 0.7rem 1rem; }
+  .race-sessions { display: flex; flex-direction: column; gap: 4px; }
+  .session-row {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; padding: 3px 0;
+  }
+  .session-type {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--muted); text-transform: uppercase;
+    min-width: 90px;
+  }
+  .session-date { color: var(--muted); font-size: 12px; }
+  .session-result {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600; color: var(--accent);
+  }
+  .race-winner-block {
+    margin-top: 8px; padding-top: 8px;
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .winner-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    color: var(--muted); text-transform: uppercase;
+  }
+  .winner-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700; color: var(--gold);
+    letter-spacing: 0.3px;
+  }
+  .winner-team { font-size: 11px; color: var(--muted); }
+  .sprint-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 10px; font-weight: 700; letter-spacing: 1px;
+    background: rgba(255,170,0,0.12); color: #ffaa00;
+    border: 1px solid rgba(255,170,0,0.3);
+    padding: 2px 6px; border-radius: 2px;
+    margin-left: auto;
+  }
+
+  /* STANDINGS TABLE */
+  .standings-table-wrap { overflow-x: auto; }
+  .standings-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 14px;
+  }
+  .standings-table thead tr {
+    border-bottom: 2px solid var(--red);
+  }
+  .standings-table th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted);
+    padding: 8px 12px; text-align: left;
+    background: var(--surface);
+  }
+  .standings-table th.right { text-align: right; }
+  .standings-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  .standings-table tbody tr { background: var(--surface); transition: background 0.15s; }
+  .standings-table tbody tr:nth-child(even) { background: var(--surface2); }
+  .standings-table tbody tr:hover { background: var(--surface3); }
+  .pos-cell {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700; color: var(--muted);
+    min-width: 36px;
+  }
+  .pos-cell.p1 { color: var(--gold); }
+  .pos-cell.p2 { color: var(--silver); }
+  .pos-cell.p3 { color: var(--bronze); }
+  .driver-cell { display: flex; align-items: center; gap: 10px; }
+  .driver-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 700;
+    color: var(--muted); min-width: 24px;
+  }
+  .driver-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 700; color: #fff;
+    letter-spacing: 0.3px;
+  }
+  .driver-nat { font-size: 11px; color: var(--muted); }
+  .team-cell {
+    font-size: 12px; color: var(--muted);
+  }
+  .team-dot {
+    display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+    margin-right: 6px; vertical-align: middle;
+  }
+  .pts-cell {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700; color: #fff;
+    text-align: right;
+  }
+  .wins-cell {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 600; color: var(--muted);
+    text-align: right;
+  }
+
+  /* TEAM COLORS */
+  .tc-mclaren { background: #FF8000; }
+  .tc-mercedes { background: #00D2BE; }
+  .tc-redbull { background: #3671C6; }
+  .tc-ferrari { background: #E8002D; }
+  .tc-williams { background: #64C4FF; }
+  .tc-haas { background: #B6BABD; }
+  .tc-astonmartin { background: #358C75; }
+  .tc-alpine { background: #FF87BC; }
+  .tc-sauber { background: #52E252; }
+  .tc-racingbulls { background: #6692FF; }
+  .tc-audi { background: #C0C0C0; }
+  .tc-cadillac { background: #B8860B; }
+
+  /* TWO-COL LAYOUT */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  @media(max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* FILTER BUTTONS */
+  .filter-row { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .filter-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted); background: var(--surface2);
+    border: 1px solid var(--border); border-radius: 3px;
+    padding: 5px 14px; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    color: #fff; background: var(--surface3); border-color: var(--border2);
+  }
+  .filter-btn.active { border-color: var(--red); color: var(--red); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center; padding: 1.5rem 2rem;
+    color: var(--muted); font-size: 12px; letter-spacing: 0.5px;
+  }
+  footer span { color: var(--red); }
+
+  /* RESPONSIVE */
+  @media(max-width: 700px) {
+    main { padding: 1rem; }
+    nav { padding: 0 1rem; }
+    .nav-links a { padding: 0 10px; font-size: 12px; }
+    .calendar-grid { grid-template-columns: 1fr; }
+    .champion-bar { padding: 1rem; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">F1<span>HUB</span></div>
+  <div class="nav-links">
+    <a href="#calendar" class="active">Calendar</a>
+    <a href="#standings">Standings</a>
+  </div>
+  <div class="season-badge">2026 SEASON</div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Formula 1 World Championship</div>
+  <h1>SEASON <em>2026</em></h1>
+  <div class="hero-sub">22 GRAND PRIX &nbsp;·&nbsp; NEW ERA REGULATIONS &nbsp;·&nbsp; 11 TEAMS</div>
+</div>
+
+<!-- 2025 Champions Banner -->
+<div class="champion-bar">
+  <div class="champ-label">2025 World Champions</div>
+  <div class="champ-divider"></div>
+  <div class="champ-item">
+    <div class="champ-flag">🇬🇧</div>
+    <div class="champ-info">
+      <div class="champ-label">DRIVER</div>
+      <div class="champ-name">LANDO NORRIS</div>
+      <div class="champ-team">McLaren · 7 victorii în 2025</div>
+    </div>
+  </div>
+  <div class="champ-divider"></div>
+  <div class="champ-item">
+    <div class="champ-flag">🟠</div>
+    <div class="champ-info">
+      <div class="champ-label">CONSTRUCTOR</div>
+      <div class="champ-name">McLAREN</div>
+      <div class="champ-team">14 victorii · al 10-lea titlu</div>
+    </div>
+  </div>
+  <div class="champ-pts">423 PTS</div>
+</div>
+
+<main>
+
+<!-- CALENDAR SECTION -->
+<section id="calendar">
+  <div class="section-header">
+    <div class="section-icon"></div>
+    <div class="section-title">Calendar 2026</div>
+    <div class="section-sub">22 CURSE · TOATE SESIUNILE</div>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterRaces('all', this)">Toate</button>
+    <button class="filter-btn" onclick="filterRaces('done', this)">Terminate</button>
+    <button class="filter-btn" onclick="filterRaces('upcoming', this)">Viitoare</button>
+    <button class="filter-btn" onclick="filterRaces('sprint', this)">Sprint</button>
+  </div>
+
+  <div class="calendar-grid" id="calendar-grid"></div>
+</section>
+
+<!-- STANDINGS SECTION -->
+<section id="standings">
+  <div class="section-header">
+    <div class="section-icon"></div>
+    <div class="section-title">Clasamente 2026</div>
+    <div class="section-sub">DUPĂ RUNDA 3 · JAPONIA</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('drivers-tab', this)">Piloți</button>
+    <button class="tab-btn" onclick="showTab('constructors-tab', this)">Constructori</button>
+    <button class="tab-btn" onclick="showTab('standings2025-tab', this)">Clasament Final 2025</button>
+  </div>
+
+  <div id="drivers-tab" class="tab-panel active">
+    <div class="standings-table-wrap">
+      <table class="standings-table" id="drivers-table"></table>
+    </div>
+  </div>
+
+  <div id="constructors-tab" class="tab-panel">
+    <div class="standings-table-wrap">
+      <table class="standings-table" id="constructors-table"></table>
+    </div>
+  </div>
+
+  <div id="standings2025-tab" class="tab-panel">
+    <div class="two-col">
+      <div>
+        <div class="section-header" style="margin-bottom:1rem;">
+          <div class="section-icon"></div>
+          <div class="section-title" style="font-size:16px;">Piloți 2025</div>
+        </div>
+        <div class="standings-table-wrap">
+          <table class="standings-table" id="drivers2025-table"></table>
+        </div>
+      </div>
+      <div>
+        <div class="section-header" style="margin-bottom:1rem;">
+          <div class="section-icon"></div>
+          <div class="section-title" style="font-size:16px;">Constructori 2025</div>
+        </div>
+        <div class="standings-table-wrap">
+          <table class="standings-table" id="constructors2025-table"></table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>F1HUB &nbsp;·&nbsp; <span>Formula 1</span> World Championship &nbsp;·&nbsp; Date actualizate după JP Japonia 2026</p>
+  <p style="margin-top:4px;">Statistici neoficiale. Toate mărcile F1® aparțin Formula One Licensing B.V.</p>
+</footer>
+
+<script>
+const RACES_2026 = [
+  {
+    round:1, flag:'🇦🇺', name:'Australian Grand Prix', circuit:'Albert Park, Melbourne',
+    sprint:false, status:'done',
+    sessions:[
+      {type:'FP1', date:'Vin 6 Mar'},
+      {type:'FP2', date:'Vin 6 Mar'},
+      {type:'FP3', date:'Sâm 7 Mar'},
+      {type:'Calificare', date:'Sâm 7 Mar'},
+      {type:'Cursă', date:'Dum 8 Mar'},
+    ],
+    winner:'George Russell', team:'Mercedes', result:'1:23:06.801'
+  },
+  {
+    round:2, flag:'🇨🇳', name:'Chinese Grand Prix', circuit:'Shanghai Int. Circuit',
+    sprint:true, status:'done',
+    sessions:[
+      {type:'FP1', date:'Joi 12 Mar'},
+      {type:'Sprint Qual.', date:'Vin 13 Mar'},
+      {type:'Sprint', date:'Sâm 14 Mar'},
+      {type:'Calificare', date:'Sâm 14 Mar'},
+      {type:'Cursă', date:'Dum 15 Mar'},
+    ],
+    winner:'Kimi Antonelli', team:'Mercedes', result:'1:33:15.607'
+  },
+  {
+    round:3, flag:'🇯🇵', name:'Japanese Grand Prix', circuit:'Suzuka Circuit',
+    sprint:false, status:'done',
+    sessions:[
+      {type:'FP1', date:'Vin 27 Mar'},
+      {type:'FP2', date:'Vin 27 Mar'},
+      {type:'FP3', date:'Sâm 28 Mar'},
+      {type:'Calificare', date:'Sâm 28 Mar'},
+      {type:'Cursă', date:'Dum 29 Mar'},
+    ],
+    winner:'Kimi Antonelli', team:'Mercedes', result:'(+Piastri +Leclerc)'
+  },
+  {
+    round:4, flag:'🇺🇸', name:'Miami Grand Prix', circuit:'Miami International Autodrome',
+    sprint:true, status:'upcoming_next',
+    sessions:[
+      {type:'FP1', date:'Joi 1 Mai'},
+      {type:'Sprint Qual.', date:'Vin 2 Mai'},
+      {type:'Sprint', date:'Sâm 3 Mai'},
+      {type:'Calificare', date:'Sâm 3 Mai'},
+      {type:'Cursă', date:'Dum 4 Mai'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:5, flag:'🇨🇦', name:'Canadian Grand Prix', circuit:'Circuit Gilles Villeneuve, Montréal',
+    sprint:true, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 22 Mai'},
+      {type:'Sprint Qual.', date:'Vin 22 Mai'},
+      {type:'Sprint', date:'Sâm 23 Mai'},
+      {type:'Calificare', date:'Sâm 23 Mai'},
+      {type:'Cursă', date:'Dum 24 Mai'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:6, flag:'🇲🇨', name:'Monaco Grand Prix', circuit:'Circuit de Monaco',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Joi 4 Iun'},
+      {type:'FP2', date:'Joi 4 Iun'},
+      {type:'FP3', date:'Sâm 6 Iun'},
+      {type:'Calificare', date:'Sâm 6 Iun'},
+      {type:'Cursă', date:'Dum 7 Iun'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:7, flag:'🇪🇸', name:'Barcelona-Catalunya Grand Prix', circuit:'Circuit de Barcelona-Catalunya',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 12 Iun'},
+      {type:'FP2', date:'Vin 12 Iun'},
+      {type:'FP3', date:'Sâm 13 Iun'},
+      {type:'Calificare', date:'Sâm 13 Iun'},
+      {type:'Cursă', date:'Dum 14 Iun'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:8, flag:'🇦🇹', name:'Austrian Grand Prix', circuit:'Red Bull Ring, Spielberg',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 26 Iun'},
+      {type:'FP2', date:'Vin 26 Iun'},
+      {type:'FP3', date:'Sâm 27 Iun'},
+      {type:'Calificare', date:'Sâm 27 Iun'},
+      {type:'Cursă', date:'Dum 28 Iun'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:9, flag:'🇬🇧', name:'British Grand Prix', circuit:'Silverstone Circuit',
+    sprint:true, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Joi 2 Iul'},
+      {type:'Sprint Qual.', date:'Vin 3 Iul'},
+      {type:'Sprint', date:'Sâm 4 Iul'},
+      {type:'Calificare', date:'Sâm 4 Iul'},
+      {type:'Cursă', date:'Dum 5 Iul'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:10, flag:'🇧🇪', name:'Belgian Grand Prix', circuit:'Circuit de Spa-Francorchamps',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 17 Iul'},
+      {type:'FP2', date:'Vin 17 Iul'},
+      {type:'FP3', date:'Sâm 18 Iul'},
+      {type:'Calificare', date:'Sâm 18 Iul'},
+      {type:'Cursă', date:'Dum 19 Iul'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:11, flag:'🇭🇺', name:'Hungarian Grand Prix', circuit:'Hungaroring, Budapest',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 24 Iul'},
+      {type:'FP2', date:'Vin 24 Iul'},
+      {type:'FP3', date:'Sâm 25 Iul'},
+      {type:'Calificare', date:'Sâm 25 Iul'},
+      {type:'Cursă', date:'Dum 26 Iul'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:12, flag:'🇳🇱', name:'Dutch Grand Prix', circuit:'Circuit Zandvoort',
+    sprint:true, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Joi 20 Aug'},
+      {type:'Sprint Qual.', date:'Vin 21 Aug'},
+      {type:'Sprint', date:'Sâm 22 Aug'},
+      {type:'Calificare', date:'Sâm 22 Aug'},
+      {type:'Cursă', date:'Dum 23 Aug'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:13, flag:'🇮🇹', name:'Italian Grand Prix', circuit:'Autodromo Nazionale Monza',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 4 Sep'},
+      {type:'FP2', date:'Vin 4 Sep'},
+      {type:'FP3', date:'Sâm 5 Sep'},
+      {type:'Calificare', date:'Sâm 5 Sep'},
+      {type:'Cursă', date:'Dum 6 Sep'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:14, flag:'🇪🇸', name:'Spanish Grand Prix — Madrid', circuit:'Madrid Street Circuit',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 11 Sep'},
+      {type:'FP2', date:'Vin 11 Sep'},
+      {type:'FP3', date:'Sâm 12 Sep'},
+      {type:'Calificare', date:'Sâm 12 Sep'},
+      {type:'Cursă', date:'Dum 13 Sep'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:15, flag:'🇦🇿', name:'Azerbaijan Grand Prix', circuit:'Baku City Circuit',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 25 Sep'},
+      {type:'FP2', date:'Vin 25 Sep'},
+      {type:'Calificare', date:'Sâm 26 Sep'},
+      {type:'Cursă', date:'Sâm 26 Sep'},
+    ],
+    winner:null, team:null,
+    note:'Cursă sâmbătă'
+  },
+  {
+    round:16, flag:'🇸🇬', name:'Singapore Grand Prix', circuit:'Marina Bay Street Circuit',
+    sprint:true, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Joi 8 Oct'},
+      {type:'Sprint Qual.', date:'Vin 9 Oct'},
+      {type:'Sprint', date:'Sâm 10 Oct'},
+      {type:'Calificare', date:'Sâm 10 Oct'},
+      {type:'Cursă', date:'Dum 11 Oct'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:17, flag:'🇺🇸', name:'United States Grand Prix', circuit:'Circuit of the Americas, Austin',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 23 Oct'},
+      {type:'FP2', date:'Vin 23 Oct'},
+      {type:'FP3', date:'Sâm 24 Oct'},
+      {type:'Calificare', date:'Sâm 24 Oct'},
+      {type:'Cursă', date:'Dum 25 Oct'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:18, flag:'🇲🇽', name:'Mexico City Grand Prix', circuit:'Autodromo Hermanos Rodriguez',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 30 Oct'},
+      {type:'FP2', date:'Vin 30 Oct'},
+      {type:'FP3', date:'Sâm 31 Oct'},
+      {type:'Calificare', date:'Sâm 31 Oct'},
+      {type:'Cursă', date:'Dum 1 Nov'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:19, flag:'🇧🇷', name:'São Paulo Grand Prix', circuit:'Autodromo Jose Carlos Pace, Interlagos',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 6 Nov'},
+      {type:'FP2', date:'Vin 6 Nov'},
+      {type:'FP3', date:'Sâm 7 Nov'},
+      {type:'Calificare', date:'Sâm 7 Nov'},
+      {type:'Cursă', date:'Dum 8 Nov'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:20, flag:'🇺🇸', name:'Las Vegas Grand Prix', circuit:'Las Vegas Strip Circuit',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Joi 19 Nov'},
+      {type:'FP2', date:'Vin 20 Nov'},
+      {type:'Calificare', date:'Vin 20 Nov'},
+      {type:'Cursă', date:'Sâm 21 Nov'},
+    ],
+    winner:null, team:null,
+    note:'Cursă sâmbătă'
+  },
+  {
+    round:21, flag:'🇶🇦', name:'Qatar Grand Prix', circuit:'Losail International Circuit',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 27 Nov'},
+      {type:'FP2', date:'Vin 27 Nov'},
+      {type:'FP3', date:'Sâm 28 Nov'},
+      {type:'Calificare', date:'Sâm 28 Nov'},
+      {type:'Cursă', date:'Dum 29 Nov'},
+    ],
+    winner:null, team:null
+  },
+  {
+    round:22, flag:'🇦🇪', name:'Abu Dhabi Grand Prix', circuit:'Yas Marina Circuit',
+    sprint:false, status:'upcoming',
+    sessions:[
+      {type:'FP1', date:'Vin 4 Dec'},
+      {type:'FP2', date:'Vin 4 Dec'},
+      {type:'FP3', date:'Sâm 5 Dec'},
+      {type:'Calificare', date:'Sâm 5 Dec'},
+      {type:'Cursă', date:'Dum 6 Dec'},
+    ],
+    winner:null, team:null
+  },
+];
+
+const DRIVERS_2026 = [
+  { pos:1, num:12, flag:'🇮🇹', name:'Kimi Antonelli', nat:'ITA', team:'Mercedes', teamKey:'mercedes', pts:72, wins:2 },
+  { pos:2, num:63, flag:'🇬🇧', name:'George Russell', nat:'GBR', team:'Mercedes', teamKey:'mercedes', pts:63, wins:1 },
+  { pos:3, num:16, flag:'🇲🇨', name:'Charles Leclerc', nat:'MCO', team:'Ferrari', teamKey:'ferrari', pts:49, wins:0 },
+  { pos:4, num:44, flag:'🇬🇧', name:'Lewis Hamilton', nat:'GBR', team:'Ferrari', teamKey:'ferrari', pts:41, wins:0 },
+  { pos:5, num:4,  flag:'🇬🇧', name:'Lando Norris', nat:'GBR', team:'McLaren', teamKey:'mclaren', pts:25, wins:0 },
+  { pos:6, num:81, flag:'🇦🇺', name:'Oscar Piastri', nat:'AUS', team:'McLaren', teamKey:'mclaren', pts:21, wins:0 },
+  { pos:7, num:87, flag:'🇬🇧', name:'Oliver Bearman', nat:'GBR', team:'Haas', teamKey:'haas', pts:17, wins:0 },
+  { pos:8, num:10, flag:'🇫🇷', name:'Pierre Gasly', nat:'FRA', team:'Alpine', teamKey:'alpine', pts:15, wins:0 },
+  { pos:9, num:1,  flag:'🇳🇱', name:'Max Verstappen', nat:'NLD', team:'Red Bull', teamKey:'redbull', pts:12, wins:0 },
+  { pos:10, num:30, flag:'🇳🇿', name:'Liam Lawson', nat:'NZL', team:'Racing Bulls', teamKey:'racingbulls', pts:10, wins:0 },
+  { pos:11, num:43, flag:'🇸🇪', name:'Arvid Lindblad', nat:'SWE', team:'Racing Bulls', teamKey:'racingbulls', pts:4, wins:0 },
+  { pos:12, num:6,  flag:'🇸🇦', name:'Isack Hadjar', nat:'SAU', team:'Red Bull', teamKey:'redbull', pts:4, wins:0 },
+  { pos:13, num:5,  flag:'🇧🇷', name:'Gabriel Bortoleto', nat:'BRA', team:'Audi', teamKey:'audi', pts:2, wins:0 },
+  { pos:14, num:55, flag:'🇪🇸', name:'Carlos Sainz', nat:'ESP', team:'Williams', teamKey:'williams', pts:2, wins:0 },
+  { pos:15, num:31, flag:'🇫🇷', name:'Esteban Ocon', nat:'FRA', team:'Haas', teamKey:'haas', pts:1, wins:0 },
+  { pos:16, num:43, flag:'🇦🇷', name:'Franco Colapinto', nat:'ARG', team:'Alpine', teamKey:'alpine', pts:1, wins:0 },
+  { pos:17, num:27, flag:'🇩🇪', name:'Nico Hülkenberg', nat:'GER', team:'Audi', teamKey:'audi', pts:0, wins:0 },
+  { pos:18, num:23, flag:'🇹🇭', name:'Alexander Albon', nat:'THA', team:'Williams', teamKey:'williams', pts:0, wins:0 },
+  { pos:19, num:77, flag:'🇫🇮', name:'Valtteri Bottas', nat:'FIN', team:'Cadillac', teamKey:'cadillac', pts:0, wins:0 },
+  { pos:20, num:11, flag:'🇲🇽', name:'Sergio Pérez', nat:'MEX', team:'Cadillac', teamKey:'cadillac', pts:0, wins:0 },
+  { pos:21, num:14, flag:'🇪🇸', name:'Fernando Alonso', nat:'ESP', team:'Aston Martin', teamKey:'astonmartin', pts:0, wins:0 },
+  { pos:22, num:18, flag:'🇨🇦', name:'Lance Stroll', nat:'CAN', team:'Aston Martin', teamKey:'astonmartin', pts:0, wins:0 },
+];
+
+const CONSTRUCTORS_2026 = [
+  { pos:1, flag:'🇩🇪', name:'Mercedes', teamKey:'mercedes', pts:135, wins:3 },
+  { pos:2, flag:'🇮🇹', name:'Ferrari', teamKey:'ferrari', pts:90, wins:0 },
+  { pos:3, flag:'🇬🇧', name:'McLaren', teamKey:'mclaren', pts:56, wins:0 },
+  { pos:4, flag:'🇦🇹', name:'Red Bull Racing', teamKey:'redbull', pts:16, wins:0 },
+  { pos:5, flag:'🇫🇷', name:'Alpine', teamKey:'alpine', pts:16, wins:0 },
+  { pos:6, flag:'🇺🇸', name:'Haas F1 Team', teamKey:'haas', pts:18, wins:0 },
+  { pos:7, flag:'🇮🇹', name:'Racing Bulls', teamKey:'racingbulls', pts:14, wins:0 },
+  { pos:8, flag:'🇬🇧', name:'Williams', teamKey:'williams', pts:2, wins:0 },
+  { pos:9, flag:'🇩🇪', name:'Audi', teamKey:'audi', pts:2, wins:0 },
+  { pos:10, flag:'🇬🇧', name:'Aston Martin', teamKey:'astonmartin', pts:0, wins:0 },
+  { pos:11, flag:'🇺🇸', name:'Cadillac', teamKey:'cadillac', pts:0, wins:0 },
+];
+
+const DRIVERS_2025 = [
+  { pos:1, flag:'🇬🇧', name:'Lando Norris', team:'McLaren', teamKey:'mclaren', pts:423, wins:7 },
+  { pos:2, flag:'🇳🇱', name:'Max Verstappen', team:'Red Bull', teamKey:'redbull', pts:421, wins:8 },
+  { pos:3, flag:'🇦🇺', name:'Oscar Piastri', team:'McLaren', teamKey:'mclaren', pts:410, wins:7 },
+  { pos:4, flag:'🇬🇧', name:'George Russell', team:'Mercedes', teamKey:'mercedes', pts:306, wins:2 },
+  { pos:5, flag:'🇲🇨', name:'Charles Leclerc', team:'Ferrari', teamKey:'ferrari', pts:242, wins:0 },
+  { pos:6, flag:'🇬🇧', name:'Lewis Hamilton', team:'Ferrari', teamKey:'ferrari', pts:156, wins:0 },
+  { pos:7, flag:'🇮🇹', name:'Kimi Antonelli', team:'Mercedes', teamKey:'mercedes', pts:136, wins:0 },
+  { pos:8, flag:'🇹🇭', name:'Alexander Albon', team:'Williams', teamKey:'williams', pts:98, wins:0 },
+  { pos:9, flag:'🇪🇸', name:'Carlos Sainz', team:'Williams', teamKey:'williams', pts:90, wins:0 },
+  { pos:10, flag:'🇫🇷', name:'Isack Hadjar', team:'Racing Bulls', teamKey:'racingbulls', pts:60, wins:0 },
+  { pos:11, flag:'🇫🇷', name:'Pierre Gasly', team:'Alpine', teamKey:'alpine', pts:58, wins:0 },
+  { pos:12, flag:'🇧🇷', name:'Gabriel Bortoleto', team:'Sauber', teamKey:'sauber', pts:55, wins:0 },
+  { pos:13, flag:'🇬🇧', name:'Oliver Bearman', team:'Haas', teamKey:'haas', pts:50, wins:0 },
+  { pos:14, flag:'🇩🇪', name:'Nico Hülkenberg', team:'Sauber', teamKey:'sauber', pts:43, wins:0 },
+  { pos:15, flag:'🇫🇷', name:'Esteban Ocon', team:'Haas', teamKey:'haas', pts:38, wins:0 },
+];
+
+const CONSTRUCTORS_2025 = [
+  { pos:1, flag:'🇬🇧', name:'McLaren', teamKey:'mclaren', pts:833, wins:14 },
+  { pos:2, flag:'🇩🇪', name:'Mercedes', teamKey:'mercedes', pts:469, wins:2 },
+  { pos:3, flag:'🇦🇹', name:'Red Bull Racing', teamKey:'redbull', pts:451, wins:8 },
+  { pos:4, flag:'🇮🇹', name:'Ferrari', teamKey:'ferrari', pts:398, wins:0 },
+  { pos:5, flag:'🇬🇧', name:'Williams', teamKey:'williams', pts:137, wins:0 },
+  { pos:6, flag:'🇮🇹', name:'Racing Bulls', teamKey:'racingbulls', pts:92, wins:0 },
+  { pos:7, flag:'🇬🇧', name:'Aston Martin', teamKey:'astonmartin', pts:89, wins:0 },
+  { pos:8, flag:'🇺🇸', name:'Haas F1 Team', teamKey:'haas', pts:79, wins:0 },
+  { pos:9, flag:'🇨🇭', name:'Kick Sauber', teamKey:'sauber', pts:70, wins:0 },
+  { pos:10, flag:'🇫🇷', name:'Alpine', teamKey:'alpine', pts:22, wins:0 },
+];
+
+function buildCalendar(filter='all') {
+  const grid = document.getElementById('calendar-grid');
+  grid.innerHTML = '';
+  const races = RACES_2026.filter(r => {
+    if (filter === 'done') return r.status === 'done';
+    if (filter === 'upcoming') return r.status !== 'done';
+    if (filter === 'sprint') return r.sprint;
+    return true;
+  });
+  races.forEach(r => {
+    const isNext = r.status === 'upcoming_next';
+    const isDone = r.status === 'done';
+    const card = document.createElement('div');
+    card.className = 'race-card' + (isNext ? ' next-race' : (isDone ? '' : ' upcoming'));
+    
+    let html = '';
+    if (isNext) html += `<div class="next-badge">URMATOAREA</div>`;
+    
+    html += `<div class="race-card-header">
+      <div class="round-num">R${r.round}</div>
+      <div style="display:flex;align-items:center;gap:6px;flex:1;">
+        <span class="race-flag">${r.flag}</span>
+        <div class="race-name-block">
+          <div class="race-name">${r.name}</div>
+          <div class="race-circuit">${r.circuit}</div>
+        </div>
+        ${r.sprint ? '<span class="sprint-badge">SPRINT</span>' : ''}
+      </div>
+    </div>`;
+    
+    html += `<div class="race-card-body"><div class="race-sessions">`;
+    r.sessions.forEach(s => {
+      html += `<div class="session-row">
+        <span class="session-type">${s.type}</span>
+        <span class="session-date">${s.date}</span>
+      </div>`;
+    });
+    if (r.note) {
+      html += `<div style="font-size:11px;color:var(--gold);margin-top:4px;">★ ${r.note}</div>`;
+    }
+    html += `</div>`;
+    
+    if (isDone && r.winner) {
+      html += `<div class="race-winner-block">
+        <div>
+          <div class="winner-label">Câștigător</div>
+          <div class="winner-name">${r.winner}</div>
+          <div class="winner-team">${r.team} · ${r.result}</div>
+        </div>
+      </div>`;
+    }
+    html += `</div>`;
+    
+    card.innerHTML = html;
+    grid.appendChild(card);
+  });
+}
+
+function filterRaces(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildCalendar(type);
+}
+
+function buildDriversTable(tableId, data) {
+  const t = document.getElementById(tableId);
+  t.innerHTML = `<thead><tr>
+    <th>Pos</th><th>Pilot</th><th>Echipă</th>
+    <th class="right">Victorii</th><th class="right">Puncte</th>
+  </tr></thead><tbody>`;
+  const tb = document.createElement('tbody');
+  data.forEach(d => {
+    const tr = document.createElement('tr');
+    const posClass = d.pos === 1 ? 'p1' : d.pos === 2 ? 'p2' : d.pos === 3 ? 'p3' : '';
+    tr.innerHTML = `
+      <td class="pos-cell ${posClass}">${d.pos}</td>
+      <td>
+        <div class="driver-cell">
+          <span class="driver-num">${d.num || ''}</span>
+          <div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span style="font-size:18px;">${d.flag}</span>
+              <span class="driver-name">${d.name}</span>
+            </div>
+          </div>
+        </div>
+      </td>
+      <td class="team-cell"><span class="team-dot tc-${d.teamKey}"></span>${d.team}</td>
+      <td class="wins-cell">${d.wins}</td>
+      <td class="pts-cell">${d.pts}</td>
+    `;
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+}
+
+function buildConstructorsTable(tableId, data) {
+  const t = document.getElementById(tableId);
+  t.innerHTML = `<thead><tr>
+    <th>Pos</th><th>Constructor</th>
+    <th class="right">Victorii</th><th class="right">Puncte</th>
+  </tr></thead>`;
+  const tb = document.createElement('tbody');
+  data.forEach(c => {
+    const tr = document.createElement('tr');
+    const posClass = c.pos === 1 ? 'p1' : c.pos === 2 ? 'p2' : c.pos === 3 ? 'p3' : '';
+    tr.innerHTML = `
+      <td class="pos-cell ${posClass}">${c.pos}</td>
+      <td>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:18px;">${c.flag}</span>
+          <span class="driver-name">${c.name}</span>
+          <span class="team-dot tc-${c.teamKey}" style="margin-left:4px;"></span>
+        </div>
+      </td>
+      <td class="wins-cell">${c.wins}</td>
+      <td class="pts-cell">${c.pts}</td>
+    `;
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb);
+}
+
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+buildCalendar();
+buildDriversTable('drivers-table', DRIVERS_2026);
+buildConstructorsTable('constructors-table', CONSTRUCTORS_2026);
+buildDriversTable('drivers2025-table', DRIVERS_2025);
+buildConstructorsTable('constructors2025-table', CONSTRUCTORS_2025);
+</script>
+</body>
+</html>
